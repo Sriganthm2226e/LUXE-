@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+server_log.txt
+dist/
+build/
+.DS_Store

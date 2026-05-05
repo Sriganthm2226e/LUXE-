@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | LUXE</title>
+    <link rel="stylesheet" href="css/main.css?v=1772960202262?v=1772958853327">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo brand-font">
+                <span class="text-gold">LUXE</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="global-search" placeholder="Search products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="shop.html" class="nav-btn">Shop</a>
+                <a href="about.html" class="nav-btn">About</a>
+                <a href="contact.html" class="nav-btn">Contact</a>
+                <a href="journal.html" class="nav-btn">Journal</a>
+                <a href="cart.html" class="nav-btn">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Hero -->
+    <section class="cart-hero">
+        <div class="container">
+            <h1 class="brand-font text-gold">Shopping Cart</h1>
+            <p>Review your items before checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <div class="cart-layout">
+                <!-- Cart Items -->
+                <div class="cart-items">
+                    <h2 class="brand-font">Your Items</h2>
+                    <div id="cartItemsContainer">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+
+                    <!-- Empty Cart State -->
+                    <div id="emptyCart" class="empty-cart" style="display: none;">
+                        <i class="fa-solid fa-shopping-cart text-gold"></i>
+                        <h3 class="brand-font">Your cart is empty</h3>
+                        <p>Add some premium streetwear to get started!</p>
+                        <a href="shop.html" class="btn-primary">Start Shopping</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <h2 class="brand-font">Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (18% GST)</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">₹0</span>
+                    </div>
+                    <div class="shipping-note">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Free shipping on orders over ₹2,000</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total" class="text-gold">₹0</span>
+                    </div>
+                    <button id="checkoutBtn" class="btn-primary btn-full">Proceed to Checkout</button>
+                    <a href="shop.html" class="btn-secondary btn-full">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="index.html" class="footer-logo brand-font text-gold">LUXE</a>
+
+            <div class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="journal.html">Journal</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <p>Email: info@luxe.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+
+            <p class="copyright">&copy; 2026 LUXE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/pages/cart.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/cart-page.js"></script>
+    <script src="js/core/main.js?v=1772960202262?v=1772958853327"></script>
+</body>
+
+</html>

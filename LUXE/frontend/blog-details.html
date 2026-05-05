@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Details | LUXE</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo brand-font">
+                <span class="text-gold">LUXE</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="global-search" placeholder="Search products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="shop.html" class="nav-btn">Shop</a>
+                <a href="about.html" class="nav-btn">About</a>
+                <a href="contact.html" class="nav-btn">Contact</a>
+                <a href="journal.html" class="nav-btn">Journal</a>
+                <a href="cart.html" class="nav-btn cart-btn">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <section class="blog-header-section">
+        <div class="container">
+            <div id="blog-header-content">
+                <div class="placeholder-glow">
+                    <div class="bg-secondary rounded" style="height: 40px; width: 60%; margin-bottom: 20px;"></div>
+                    <div class="bg-secondary rounded" style="height: 20px; width: 40%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-body-section">
+        <div class="container">
+            <div id="blog-main-image" class="reveal"></div>
+            <div id="blog-full-content" class="blog-article reveal">
+                <!-- Blog content will be loaded here -->
+            </div>
+            <div class="mt-5 pt-5 border-top">
+                <a href="journal.html" class="btn-primary" style="text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Back to Journal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <a href="index.html" class="footer-logo brand-font text-gold">LUXE</a>
+            <p class="copyright mt-4">&copy; 2026 LUXE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/pages/cart.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/blog-details.js"></script>
+    <script src="js/core/main.js"></script>
+</body>
+</html>

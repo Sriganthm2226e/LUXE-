@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | LUXE</title>
+    <link rel="stylesheet" href="css/main.css?v=1772960202266?v=1772958853331">
+    <link rel="stylesheet" href="css/product-details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo brand-font">
+                <span class="text-gold">LUXE</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="global-search" placeholder="Search products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="shop.html" class="nav-btn">Shop</a>
+                <a href="about.html" class="nav-btn">About</a>
+                <a href="contact.html" class="nav-btn">Contact</a>
+                <a href="journal.html" class="nav-btn">Journal</a>
+                <a href="cart.html" class="nav-btn cart-btn">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Details Section -->
+    <section class="product-details-section">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="shop.html">Shop</a>
+                <span>/</span>
+                <span id="breadcrumb-category">Products</span>
+                <span>/</span>
+                <span id="breadcrumb-product">Product</span>
+            </div>
+
+            <div class="product-details-grid">
+                <!-- Image Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-container">
+                        <div class="product-badge-detail" id="product-badge"></div>
+                        <div class="main-image" id="main-image">
+                            <i class="fa-solid fa-vest text-gold"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnail-gallery">
+                        <!-- Thumbnails will be generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+                    <h1 class="product-title brand-font" id="product-name">Product Name</h1>
+
+                    <div class="product-rating">
+                        <div class="stars" id="product-stars"></div>
+                        <span class="rating-text" id="rating-text">0.0</span>
+                        <span class="review-count" id="review-count">(0 reviews)</span>
+                    </div>
+
+                    <div class="product-price-section">
+                        <span class="product-price-large" id="product-price">₹0</span>
+                        <span class="price-note">Inclusive of all taxes</span>
+                    </div>
+
+                    <p class="product-description" id="product-description">
+                        Product description will be loaded here.
+                    </p>
+
+                    <!-- Size Selector -->
+                    <div class="selector-section">
+                        <label class="selector-label">Select Size:</label>
+                        <div class="size-selector" id="size-selector">
+                            <!-- Sizes will be generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Color Selector -->
+                    <div class="selector-section">
+                        <label class="selector-label">Select Color:</label>
+                        <div class="color-selector" id="color-selector">
+                            <!-- Colors will be generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="selector-section">
+                        <label class="selector-label">Quantity:</label>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="qty-minus">-</button>
+                            <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="qty-btn" id="qty-plus">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-add-to-cart-detail" id="add-to-cart-btn">
+                            <i class="fa-solid fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn-buy-now" id="buy-now-btn">
+                            <i class="fa-solid fa-bolt"></i>
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="product-features-list">
+                        <h3 class="brand-font">Key Features</h3>
+                        <ul id="features-list">
+                            <!-- Features will be generated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="specifications">Specifications</button>
+                    <button class="tab-header" data-tab="reviews">Customer Reviews</button>
+                </div>
+
+                <!-- Specifications Tab -->
+                <div class="tab-content active" id="specifications-tab">
+                    <h3 class="brand-font">Product Specifications</h3>
+                    <table class="specs-table" id="specs-table">
+                        <!-- Specifications will be generated dynamically -->
+                    </table>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-content" id="reviews-tab">
+                    <h3 class="brand-font">Customer Reviews</h3>
+
+                    <!-- Write a Review Section -->
+                    <div class="write-review-section">
+                        <h4 class="brand-font">Write a Review</h4>
+                        <p class="review-subtitle">Share your experience with this product</p>
+
+                        <form id="review-form" class="review-form">
+                            <!-- Rating Selector -->
+                            <div class="form-group">
+                                <label class="form-label">Your Rating <span class="required">*</span></label>
+                                <div class="star-rating-input" id="star-rating-input">
+                                    <i class="fa-regular fa-star" data-rating="1"></i>
+                                    <i class="fa-regular fa-star" data-rating="2"></i>
+                                    <i class="fa-regular fa-star" data-rating="3"></i>
+                                    <i class="fa-regular fa-star" data-rating="4"></i>
+                                    <i class="fa-regular fa-star" data-rating="5"></i>
+                                </div>
+                                <span class="rating-label" id="rating-label">Select a rating</span>
+                                <input type="hidden" id="review-rating" name="rating" required>
+                            </div>
+
+                            <!-- Name Input -->
+                            <div class="form-group">
+                                <label class="form-label" for="review-name">Your Name <span
+                                        class="required">*</span></label>
+                                <input type="text" id="review-name" name="name" class="form-input"
+                                    placeholder="Enter your name" required>
+                            </div>
+
+                            <!-- Review Comment -->
+                            <div class="form-group">
+                                <label class="form-label" for="review-comment">Your Review <span
+                                        class="required">*</span></label>
+                                <textarea id="review-comment" name="comment" class="form-textarea" rows="5"
+                                    placeholder="Tell us about your experience with this product..."
+                                    required></textarea>
+                                <span class="char-count"><span id="char-count">0</span>/500</span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-submit-review">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Submit Review
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="reviews-divider"></div>
+
+                    <!-- Existing Reviews -->
+                    <h4 class="brand-font reviews-heading">All Reviews</h4>
+                    <div class="reviews-container" id="reviews-container">
+                        <!-- Reviews will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="related-products-section">
+                <h2 class="brand-font text-center">You May Also <span class="text-gold">Like</span></h2>
+                <div class="related-products-grid" id="related-products">
+                    <!-- Related products will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="index.html" class="footer-logo brand-font text-gold">LUXE</a>
+
+            <div class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="journal.html">Journal</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <p>Email: info@luxe.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+
+            <p class="copyright">&copy; 2026 LUXE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <script src="js/pages/cart.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/product-details.js"></script>
+    <script src="js/core/main.js?v=1772960202266?v=1772958853331"></script>
+</body>
+
+</html>

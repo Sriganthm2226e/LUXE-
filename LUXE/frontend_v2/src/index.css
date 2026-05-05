@@ -1,0 +1,81 @@
+:root {
+  /* Premium Modern Palette */
+  --primary: #1a1a1a;
+  --accent: #d4af37; /* Keeping the LUXE Gold */
+  --bg-body: #f8f8f8;
+  --bg-card: #ffffff;
+  --text-main: #2d2d2d;
+  --text-muted: #696e79;
+  --border-light: #eaeaec;
+  --success: #03a685;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --header-height: 80px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: all 0.2s ease;
+}
+
+/* Global Button Styles like Myntra/Amazon */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  background-color: #333;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: white;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease-out forwards;
+}

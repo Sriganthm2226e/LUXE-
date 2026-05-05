@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | LUXE</title>
+    <link rel="stylesheet" href="css/main.css?v=1772960202265?v=1772958853330">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo brand-font">
+                <span class="text-gold">LUXE</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="global-search" placeholder="Search products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="shop.html" class="nav-btn">Shop</a>
+                <a href="about.html" class="nav-btn">About</a>
+                <a href="contact.html" class="nav-btn">Contact</a>
+                <a href="journal.html" class="nav-btn">Journal</a>
+                <a href="cart.html" class="nav-btn">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Order Confirmation Section -->
+    <section class="order-confirmation">
+        <div class="container">
+            <div class="confirmation-box">
+                <!-- Success Icon -->
+                <div class="success-icon">
+                    <i class="fa-solid fa-circle-check text-gold"></i>
+                </div>
+
+                <h1 class="brand-font text-gold">Order Confirmed!</h1>
+                <p class="confirmation-message">Thank you for your purchase. Your order has been successfully placed.
+                </p>
+
+                <!-- Order Details -->
+                <div class="order-details-card">
+                    <div class="order-header">
+                        <h2 class="brand-font">Order Details</h2>
+                        <span class="order-id" id="orderId">Loading...</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Order Date:</span>
+                        <span class="detail-value" id="orderDate">Loading...</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Method:</span>
+                        <span class="detail-value" id="paymentMethod">Loading...</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Total Amount:</span>
+                        <span class="detail-value text-gold" id="totalAmount">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="order-details-card">
+                    <h2 class="brand-font">Shipping Address</h2>
+                    <div id="shippingAddress" class="address-text">
+                        Loading...
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div class="order-details-card">
+                    <h2 class="brand-font">Order Items</h2>
+                    <div id="orderItemsList">
+                        Loading...
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <a href="shop.html" class="btn-primary">Continue Shopping</a>
+                    <button onclick="window.print()" class="btn-secondary">Print Order</button>
+                </div>
+
+                <!-- Info Message -->
+                <div class="info-message">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <p>A confirmation email has been sent to your registered email address.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="index.html" class="footer-logo brand-font text-gold">LUXE</a>
+
+            <div class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="journal.html">Journal</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <p>Email: info@luxe.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+
+            <p class="copyright">&copy; 2026 LUXE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/pages/cart.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/order-confirmation.js"></script>
+    <script src="js/core/main.js?v=1772960202265?v=1772958853330"></script>
+</body>
+
+</html>

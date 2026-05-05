@@ -1,0 +1,40 @@
+/* Terms & Conditions Agreement on Payment Page */
+.terms-agreement {
+    margin: 2rem 0 1rem;
+    padding: 1.5rem;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--gold-primary);
+}
+
+.terms-link {
+    color: var(--gold-primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.terms-link:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+.terms-checkbox span {
+    line-height: 1.6;
+}

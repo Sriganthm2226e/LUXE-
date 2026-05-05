@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotions | LUXE Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #0a0a0a; color: #f0f0f0; font-family: 'Montserrat', sans-serif; }
+        .promo-card { background: #111; border: 1px solid #222; border-radius: 12px; padding: 20px; transition: all 0.3s; }
+        .promo-card:hover { border-color: #d4af37; box-shadow: 0 5px 20px rgba(212,175,55,0.1); }
+        .badge-type { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+        .promo-img-thumb { width: 80px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid #333; }
+        .modal-content { background: #111; border: 1px solid #333; color: #f0f0f0; }
+        .modal-header { border-color: #333; }
+        .modal-footer { border-color: #333; }
+        .form-control, .form-select { background: #1a1a1a; border-color: #333; color: #f0f0f0; }
+        .form-control:focus, .form-select:focus { background: #222; border-color: #d4af37; color: #fff; box-shadow: 0 0 0 0.25rem rgba(212,175,55,0.25); }
+        .form-label { color: #aaa; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-gold { background: linear-gradient(135deg, #aa8c2c, #d4af37); color: #000; border: none; font-weight: 700; letter-spacing: 1px; }
+        .btn-gold:hover { background: linear-gradient(135deg, #d4af37, #f3e5ab); color: #000; }
+        .is-active-badge { background: rgba(46,204,113,0.15); color: #2ecc71; border: 1px solid #2ecc71; font-size: 0.7rem; letter-spacing: 2px; padding: 3px 10px; border-radius: 50px; }
+        .is-inactive-badge { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid #e74c3c; font-size: 0.7rem; letter-spacing: 2px; padding: 3px 10px; border-radius: 50px; }
+        #image-preview { max-width: 200px; max-height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid #333; display: none; margin-top: 10px; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #555; }
+    </style>
+</head>
+<body class="d-flex">
+    <div id="sidebar-container"></div>
+
+    <div class="admin-main-content flex-grow-1 p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-0" style="color:#d4af37;">🎯 Promotions</h2>
+                <small class="text-muted">Manage homepage banners, offers, and announcements</small>
+            </div>
+            <button class="btn btn-gold" onclick="openCreateModal()">
+                <i class="fa-solid fa-plus me-2"></i>Add Promotion
+            </button>
+        </div>
+
+        <div id="promos-list" class="row g-3">
+            <div class="col-12 empty-state">
+                <div class="spinner-border text-warning mb-3" role="status"></div>
+                <p>Loading promotions...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotion Modal -->
+    <div class="modal fade" id="promoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-gold brand-font" id="modalTitle">Add Promotion</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="promoId">
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Type</label>
+                            <select id="promoType" class="form-select">
+                                <option value="new_launch">🌟 New Launch</option>
+                                <option value="offer">🏷️ Offer / Discount</option>
+                                <option value="giveaway">🎁 Giveaway</option>
+                                <option value="announcement">📢 Announcement</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Badge Text <small class="text-muted">(Optional override)</small></label>
+                            <input type="text" id="promoBadge" class="form-control" placeholder="e.g. 50% OFF, NEW DROP, WIN A HOODIE">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Title <span class="text-danger">*</span></label>
+                            <input type="text" id="promoTitle" class="form-control" placeholder="e.g. Fly Freely Hoodie — Now Available in Black">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Subtitle</label>
+                            <input type="text" id="promoSubtitle" class="form-control" placeholder="e.g. Premium 320 GSM Cotton · Limited Stock">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea id="promoDesc" class="form-control" rows="3" placeholder="Describe the offer, product, or announcement in detail..."></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Button Text</label>
+                            <input type="text" id="promoCtaText" class="form-control" placeholder="e.g. Shop Now, Learn More">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Button Link</label>
+                            <input type="text" id="promoCtaLink" class="form-control" placeholder="e.g. shop.html or product-details.html?id=001">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Cover Image</label>
+                            <input type="file" id="promoFile" class="form-control" accept="image/*" onchange="previewImage(this)">
+                            <img id="image-preview" src="" alt="Preview">
+                            <input type="hidden" id="promoImg">
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="promoActive" checked>
+                                <label class="form-check-label text-muted" for="promoActive">Active (Visible on Homepage)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-gold px-4" onclick="savePromo()">
+                        <i class="fa-solid fa-save me-2"></i>Save Promotion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        const modal = new bootstrap.Modal(document.getElementById('promoModal'));
+        let isEditing = false;
+
+        async function loadPromos() {
+            const list = document.getElementById('promos-list');
+            try {
+                const res = await fetch(getApiUrl('/api/admin/promotions'), { headers: getAuthHeaders() });
+                const promos = await res.json();
+
+                if (!promos || promos.length === 0) {
+                    list.innerHTML = `
+                        <div class="col-12 empty-state">
+                            <i class="fa-solid fa-bullhorn" style="font-size:3rem; color:#333; margin-bottom:15px; display:block;"></i>
+                            <h5 class="text-muted">No Promotions Yet</h5>
+                            <p class="text-muted small">Click "Add Promotion" to create your first homepage banner.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const typeLabels = {
+                    new_launch: { label: '🌟 New Launch', color: '#d4af37' },
+                    offer: { label: '🏷️ Offer', color: '#e74c3c' },
+                    giveaway: { label: '🎁 Giveaway', color: '#2ecc71' },
+                    announcement: { label: '📢 Announcement', color: '#3498db' }
+                };
+
+                list.innerHTML = promos.map(p => {
+                    const t = typeLabels[p.type] || typeLabels.announcement;
+                    const thumb = p.image ? `<img src="${getApiUrl(p.image.replace('../', '/'))}" class="promo-img-thumb me-3" onerror="this.style.display='none'">` : `<i class="fa-solid fa-image text-muted me-3" style="font-size:1.5rem;"></i>`;
+                    return `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="promo-card">
+                                <div class="d-flex align-items-start gap-2 mb-3">
+                                    ${thumb}
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex gap-2 mb-1">
+                                            <span class="badge-type" style="color:${t.color};">${t.label}</span>
+                                        </div>
+                                        <h6 class="mb-0" style="color:#f0f0f0;">${p.title}</h6>
+                                        ${p.subtitle ? `<small class="text-muted">${p.subtitle}</small>` : ''}
+                                    </div>
+                                </div>
+                                ${p.description ? `<p class="text-muted small mb-3" style="line-height:1.5;">${p.description.substring(0,100)}${p.description.length > 100 ? '...' : ''}</p>` : ''}
+                                ${p.badge_text ? `<div class="mb-2"><small class="text-muted">Badge: </small><span style="color:#d4af37;">"${p.badge_text}"</span></div>` : ''}
+                                ${p.cta_text ? `<div class="mb-2"><small class="text-muted">CTA: </small><span class="text-white">"${p.cta_text}" → ${p.cta_link || 'No link'}</span></div>` : ''}
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="${p.is_active ? 'is-active-badge' : 'is-inactive-badge'}">${p.is_active ? 'ACTIVE' : 'INACTIVE'}</span>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-warning" onclick='editPromo(${JSON.stringify(p)})'><i class="fa-solid fa-pen"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deletePromo(${p.id})"><i class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch(e) {
+                list.innerHTML = `<div class="col-12 empty-state text-danger">Error loading promotions: ${e.message}</div>`;
+            }
+        }
+
+        function previewImage(input) {
+            const preview = document.getElementById('image-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function openCreateModal() {
+            isEditing = false;
+            document.getElementById('modalTitle').textContent = 'Add Promotion';
+            document.getElementById('promoId').value = '';
+            document.getElementById('promoType').value = 'new_launch';
+            document.getElementById('promoBadge').value = '';
+            document.getElementById('promoTitle').value = '';
+            document.getElementById('promoSubtitle').value = '';
+            document.getElementById('promoDesc').value = '';
+            document.getElementById('promoCtaText').value = '';
+            document.getElementById('promoCtaLink').value = '';
+            document.getElementById('promoImg').value = '';
+            document.getElementById('promoFile').value = '';
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('promoActive').checked = true;
+            modal.show();
+        }
+
+        function editPromo(p) {
+            isEditing = true;
+            document.getElementById('modalTitle').textContent = 'Edit Promotion';
+            document.getElementById('promoId').value = p.id;
+            document.getElementById('promoType').value = p.type || 'announcement';
+            document.getElementById('promoBadge').value = p.badge_text || '';
+            document.getElementById('promoTitle').value = p.title || '';
+            document.getElementById('promoSubtitle').value = p.subtitle || '';
+            document.getElementById('promoDesc').value = p.description || '';
+            document.getElementById('promoCtaText').value = p.cta_text || '';
+            document.getElementById('promoCtaLink').value = p.cta_link || '';
+            document.getElementById('promoImg').value = p.image || '';
+            document.getElementById('promoActive').checked = p.is_active;
+            const preview = document.getElementById('image-preview');
+            if (p.image) { preview.src = getApiUrl(p.image.replace('../', '/')); preview.style.display = 'block'; }
+            else { preview.style.display = 'none'; }
+            document.getElementById('promoFile').value = '';
+            modal.show();
+        }
+
+        async function savePromo() {
+            const title = document.getElementById('promoTitle').value.trim();
+            if (!title) { alert('Title is required.'); return; }
+
+            let imageUrl = document.getElementById('promoImg').value;
+            const fileInput = document.getElementById('promoFile');
+
+            // Upload image if a new file was selected
+            if (fileInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('images', fileInput.files[0]);
+                try {
+                    const uploadRes = await fetch(getApiUrl('/api/admin/upload'), {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${sessionStorage.getItem('adminToken')}` },
+                        body: formData
+                    });
+                    if (uploadRes.ok) {
+                        const data = await uploadRes.json();
+                        if (data.success && data.urls.length > 0) imageUrl = data.urls[0];
+                    } else {
+                        let errMsg = 'Image upload failed';
+                        try { const e = await uploadRes.json(); errMsg = e.detail || errMsg; } catch(e) {}
+                        alert(errMsg); return;
+                    }
+                } catch(e) { alert('Upload connection error'); return; }
+            }
+
+            const payload = {
+                type:        document.getElementById('promoType').value,
+                title,
+                subtitle:    document.getElementById('promoSubtitle').value.trim() || null,
+                description: document.getElementById('promoDesc').value.trim() || null,
+                image:       imageUrl || null,
+                cta_text:    document.getElementById('promoCtaText').value.trim() || null,
+                cta_link:    document.getElementById('promoCtaLink').value.trim() || null,
+                badge_text:  document.getElementById('promoBadge').value.trim() || null,
+                is_active:   document.getElementById('promoActive').checked
+            };
+
+            const id = document.getElementById('promoId').value;
+            const url = isEditing ? getApiUrl('/api/admin/promotions/' + id) : getApiUrl('/api/admin/promotions');
+            const method = isEditing ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, { method, headers: getAuthHeaders(), body: JSON.stringify(payload) });
+                if (res.ok) { modal.hide(); loadPromos(); }
+                else {
+                    let errMsg = 'Failed to save';
+                    try { const d = await res.json(); errMsg = d.detail || errMsg; } catch(e) {}
+                    alert(errMsg);
+                }
+            } catch(e) { alert('Connection error'); }
+        }
+
+        async function deletePromo(id) {
+            if (!confirm('Delete this promotion?')) return;
+            try {
+                const res = await fetch(getApiUrl('/api/admin/promotions/' + id), { method: 'DELETE', headers: getAuthHeaders() });
+                if (res.ok) loadPromos();
+                else alert('Failed to delete');
+            } catch(e) { alert('Connection error'); }
+        }
+
+        loadPromos();
+    </script>
+</body>
+</html>

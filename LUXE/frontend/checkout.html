@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | LUXE</title>
+    <link rel="stylesheet" href="css/main.css?v=1772960202262?v=1772958853327">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-section {
+            padding: 40px 0;
+            background: #0a0a0a;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkout-form-container {
+            background: #111;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .checkout-summary {
+            background: #111;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            height: fit-content;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d4af37;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 4px;
+        }
+
+        input:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        h2.brand-font {
+            margin-bottom: 25px;
+            color: #fff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .payment-methods {
+            margin-top: 30px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #333;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: #d4af37;
+        }
+
+        .payment-method input {
+            width: auto;
+            margin-right: 15px;
+        }
+
+        .payment-details {
+            display: none;
+            padding: 20px;
+            background: #000;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+            border-top: none;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #888;
+        }
+
+        .summary-row.total {
+            color: #d4af37;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo brand-font">
+                <span class="text-gold">LUXE</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" id="global-search" placeholder="Search products...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-btn">Home</a>
+                <a href="shop.html" class="nav-btn">Shop</a>
+                <a href="about.html" class="nav-btn">About</a>
+                <a href="contact.html" class="nav-btn">Contact</a>
+                <a href="journal.html" class="nav-btn">Journal</a>
+                <a href="cart.html" class="nav-btn">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="login.html" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Hero -->
+    <section class="checkout-hero" style="padding: 60px 0; background: #000; text-align: center;">
+        <div class="container">
+            <h1 class="brand-font text-gold">Checkout</h1>
+            <p>Secure Payment & Fast Delivery</p>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <form id="checkoutForm" class="checkout-layout">
+
+                <!-- Billing & Shipping -->
+                <div class="checkout-form-container">
+                    <h2 class="brand-font">Shipping Details</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address Line 1</label>
+                        <input type="text" id="address1" required placeholder="House No, Building, Street">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address Line 2 (Optional)</label>
+                        <input type="text" id="address2" placeholder="Landmark, Area">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="city" required placeholder="Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" id="state" required placeholder="Maharashtra">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" id="pincode" required placeholder="400001">
+                    </div>
+
+                    <h2 class="brand-font" style="margin-top: 40px;">Payment Method</h2>
+
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="card" checked>
+                            <span>Credit/Debit Card</span>
+                        </label>
+
+                        <div id="cardDetails" class="payment-details" style="display: block;">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" placeholder="XXXX XXXX XXXX XXXX">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="password" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="upi">
+                            <span>UPI (GPay, PhonePe, Paytm)</span>
+                        </label>
+
+                        <div id="upiDetails" class="payment-details">
+                            <div class="form-group">
+                                <label>UPI ID</label>
+                                <input type="text" placeholder="username@upi">
+                            </div>
+                        </div>
+
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="cod">
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-summary">
+                    <h2 class="brand-font">Order Summary</h2>
+
+                    <div id="orderItems">
+                        <!-- Items populated by JS -->
+                    </div>
+
+                    <div class="summary-divider" style="margin: 20px 0; border-top: 1px solid #333;"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (18%)</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total (INR)</span>
+                        <span id="total">₹0</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Place Order</button>
+
+                    <p style="margin-top: 20px; font-size: 12px; color: #666; text-align: center;">
+                        <i class="fa-solid fa-lock"></i> Secure Encrypted Transaction
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <a href="index.html" class="footer-logo brand-font text-gold">LUXE</a>
+
+            <div class="footer-nav">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="journal.html">Journal</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <p>Email: info@luxe.com</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+
+            <p class="copyright">&copy; 2026 LUXE. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/pages/cart.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script src="js/pages/payment.js"></script>
+    <script src="js/core/main.js?v=1772960202262?v=1772958853327"></script>
+</body>
+
+</html>

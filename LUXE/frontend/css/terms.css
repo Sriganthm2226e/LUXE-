@@ -1,0 +1,133 @@
+/* ===================================
+   TERMS & CONDITIONS PAGE STYLES
+   =================================== */
+
+.terms-content {
+    padding: 4rem 0 8rem;
+    background: var(--bg-color);
+}
+
+.terms-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.terms-section {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.terms-section:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.terms-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.terms-section h3 {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    margin: 1.5rem 0 1rem;
+    font-weight: 600;
+}
+
+.terms-section p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.terms-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.terms-list li {
+    padding: 0.8rem 0 0.8rem 2rem;
+    color: var(--text-secondary);
+    position: relative;
+    line-height: 1.8;
+}
+
+.terms-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0.5rem;
+    color: var(--gold-primary);
+    font-size: 1.5rem;
+    line-height: 1.8;
+}
+
+.terms-list li strong {
+    color: var(--text-primary);
+}
+
+.contact-info {
+    background: rgba(212, 175, 55, 0.05);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.contact-info p {
+    margin-bottom: 0.5rem;
+}
+
+.contact-info strong {
+    color: var(--gold-primary);
+}
+
+.terms-acceptance {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.acceptance-text {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.brand-signature {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* Responsive Terms Page */
+@media (max-width: 768px) {
+    .terms-section {
+        padding: 1.5rem;
+    }
+
+    .terms-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .terms-section h3 {
+        font-size: 1.1rem;
+    }
+
+    .terms-acceptance {
+        padding: 2rem 1.5rem;
+    }
+}

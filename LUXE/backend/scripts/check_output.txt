@@ -1,0 +1,121 @@
+--- USER TABLE DATA ---
+Total users: 13
+Duplicates by ID: []
+Duplicates by Email: []
+--- USER TABLE SCHEMA ---
+[
+  {
+    cid: 0,
+    name: 'id',
+    type: 'INTEGER',
+    notnull: 1,
+    dflt_value: null,
+    pk: 1
+  },
+  {
+    cid: 1,
+    name: 'full_name',
+    type: 'VARCHAR',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 2,
+    name: 'email',
+    type: 'VARCHAR',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 3,
+    name: 'hashed_password',
+    type: 'VARCHAR',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 4,
+    name: 'is_active',
+    type: 'BOOLEAN',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 5,
+    name: 'created_at',
+    type: 'DATETIME',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  }
+]
+--- INDEXES ON USERS ---
+[
+  {
+    seq: 0,
+    name: 'ix_users_email',
+    unique: 1,
+    origin: 'c',
+    partial: 0
+  },
+  { seq: 1, name: 'ix_users_id', unique: 0, origin: 'c', partial: 0 }
+]
+Index ix_users_email info: [ { seqno: 0, cid: 2, name: 'email' } ]
+Index ix_users_id info: [ { seqno: 0, cid: 0, name: 'id' } ]
+--- BACKUP TABLE ---
+users_backup exists.
+users_backup has 13 rows
+users_backup schema: [
+  {
+    cid: 0,
+    name: 'id',
+    type: 'INTEGER',
+    notnull: 0,
+    dflt_value: null,
+    pk: 1
+  },
+  {
+    cid: 1,
+    name: 'full_name',
+    type: 'VARCHAR(255)',
+    notnull: 1,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 2,
+    name: 'email',
+    type: 'VARCHAR',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 3,
+    name: 'hashed_password',
+    type: 'VARCHAR',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 4,
+    name: 'is_active',
+    type: 'BOOLEAN',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  },
+  {
+    cid: 5,
+    name: 'created_at',
+    type: 'DATETIME',
+    notnull: 0,
+    dflt_value: null,
+    pk: 0
+  }
+]

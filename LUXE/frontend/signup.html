@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | LUXE</title>
+    <link rel="stylesheet" href="css/main.css?v=1772960202268?v=1772958853333">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <!-- Logo -->
+            <div class="auth-logo">
+                <h1 class="brand-font text-gold">LUXE</h1>
+                <p class="auth-subtitle">Join the Elite</p>
+            </div>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm">
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="+1 (555) 000-0000" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password (8-15 characters)</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="8"
+                        maxlength="15" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password"
+                        placeholder="Confirm your password" minlength="8" maxlength="15" required>
+                </div>
+
+                <!-- CAPTCHA Section -->
+                <div class="captcha-section">
+                    <label>Verify You're Human</label>
+                    <div class="captcha-container">
+                        <canvas id="captchaCanvas" width="200" height="60"></canvas>
+                        <button type="button" class="captcha-refresh" id="refreshCaptcha" title="Refresh CAPTCHA">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                    <input type="text" id="captchaInput" placeholder="Enter the code above" required>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">Create Account</button>
+
+                <div class="auth-divider">
+                    <span>Already have an account?</span>
+                </div>
+
+                <a href="login.html" class="btn-secondary btn-full">Login</a>
+            </form>
+
+            <!-- Back to Home -->
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script src="js/pages/signup.js"></script>
+</body>
+
+</html>

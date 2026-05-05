@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | LUXE Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="js/admin.js"></script>
+</head>
+<body class="d-flex bg-light">
+    <div id="sidebar-container"></div>
+    
+    <div class="flex-grow-1 p-4 admin-main-content" style="overflow-y: auto; height: 100vh;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Manage Orders</h2>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Order ID:</strong> <span id="ordId"></span></p>
+                    <p><strong>Customer:</strong> <span id="ordName"></span> (<span id="ordEmail"></span>)</p>
+                    <p><strong>Phone:</strong> <span id="ordPhone"></span></p>
+                    <p><strong>Address:</strong> <span id="ordAddress"></span></p>
+                    <p><strong>Total Amount:</strong>₹<span id="ordTotal"></span></p>
+                    
+                    <div class="mt-3">
+                        <label><strong>Status</strong></label>
+                        <select id="ordStatusSelected" class="form-select w-50">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button class="btn btn-sm btn-dark mt-2" onclick="updateOrderStatus()">Update Status</button>
+                    </div>
+
+                    <hr>
+                    <h5>Items</h5>
+                    <ul id="ordItems" class="list-group">
+                        <!-- Items injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let modal = null;
+        let currentOrderId = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            modal = new bootstrap.Modal(document.getElementById('orderModal'));
+            loadOrders();
+        });
+
+        async function loadOrders() {
+            try {
+                const res = await fetch(getApiUrl('/api/admin/orders'), { headers: getAuthHeaders() });
+                const orders = await res.json();
+                
+                const tbody = document.getElementById('orderTableBody');
+                tbody.innerHTML = '';
+                if(orders.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center">No orders found</td></tr>';
+                    return;
+                }
+
+                orders.forEach(o => {
+                    const statusBadgeClass = {
+                        'pending': 'warning text-dark',
+                        'processing': 'info',
+                        'shipped': 'primary',
+                        'delivered': 'success',
+                        'cancelled': 'danger'
+                    }[o.status] || 'secondary';
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>#${o.id}</td>
+                            <td>${o.full_name || (o.owner ? o.owner.full_name : 'Unknown')}<br><small class="text-muted">${o.owner ? o.owner.email : ''}</small></td>
+                            <td>₹${o.total_amount}</td>
+                            <td><span class="badge bg-${statusBadgeClass}">${o.status.toUpperCase()}</span></td>
+                            <td>${new Date(o.created_at).toLocaleString()}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-dark" onclick="viewOrder('${o.id}')">View</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function viewOrder(id) {
+            try {
+                const res = await fetch(getApiUrl('/api/admin/orders/' + id), { headers: getAuthHeaders() });
+                if(!res.ok) throw new Error();
+                const o = await res.json();
+                
+                currentOrderId = o.id;
+                document.getElementById('ordId').innerText = o.id;
+                document.getElementById('ordName').innerText = o.full_name || (o.owner ? o.owner.full_name : 'Unknown');
+                document.getElementById('ordEmail').innerText = o.owner ? o.owner.email : 'Unknown';
+                document.getElementById('ordPhone').innerText = o.phone_number || 'N/A';
+                document.getElementById('ordAddress').innerText = o.shipping_address || 'N/A';
+                document.getElementById('ordTotal').innerText = o.total_amount;
+                document.getElementById('ordStatusSelected').value = o.status;
+
+                const itemsList = document.getElementById('ordItems');
+                itemsList.innerHTML = '';
+                
+                if (Array.isArray(o.items)) {
+                    o.items.forEach(item => {
+                        let parsed = typeof item === 'string' ? JSON.parse(item) : item;
+                        itemsList.innerHTML += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                            ${parsed.name || parsed.id || 'Product ID: ' + (parsed.product_id||'unknown')}
+                            <span class="badge bg-secondary rounded-pill">Qty: ${parsed.quantity || 1}</span>
+                        </li>`;
+                    });
+                }
+                
+                modal.show();
+            } catch (err) {
+                alert('Connection error');
+            }
+        }
+
+        async function updateOrderStatus() {
+            if(!currentOrderId) return;
+            const newStatus = document.getElementById('ordStatusSelected').value;
+
+            try {
+                const res = await fetch(getApiUrl('/api/admin/orders/' + currentOrderId + '/status'), {
+                    method: 'PUT',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ order_status: newStatus })
+                });
+                if(res.ok) {
+                    alert('Status updated successfully');
+                    modal.hide();
+                    loadOrders();
+                } else alert('Failed to update status');
+            } catch (err) {
+                alert('Connection error');
+            }
+        }
+    </script>
+</body>
+</html>
